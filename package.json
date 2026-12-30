@@ -1,0 +1,27 @@
+{
+  "name": "linkproof",
+  "version": "1.0.0",
+  "description": "Offline DOCX and PDF hyperlink comparison",
+  "scripts": {
+    "build": "node build.js",
+    "test": "npm run build && node --test test.js",
+    "check": "node cli.js"
+  },
+  "author": "Monika",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "esbuild": "^0.28.2",
+    "pdf-lib": "^1.17.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.14"
+  }
+}
