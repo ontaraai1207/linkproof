@@ -130,6 +130,9 @@ function render() {
       value === "All links" ||
       (value === "Needs review" ? r.status !== "Found" : r.status === value),
   );
+  const total = report.rows.length;
+  $("visible-count").textContent =
+    `Showing ${rows.length} of ${total} ${total === 1 ? "link" : "links"}`;
   $("results").innerHTML = rows.length
     ? table(rows)
     : "<p>No links in this category.</p>";
