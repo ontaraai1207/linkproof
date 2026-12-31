@@ -120,24 +120,31 @@ function show(r) {
   $("warnings").textContent = r.warnings.join(" ");
   $("note").textContent = note;
   $("filter").selectedIndex = 0;
+  $("search").value = "";
   render();
   $("title").focus();
 }
 function render() {
   const value = $("filter").value;
+  const query = $("search").value.trim().toLowerCase();
   const rows = report.rows.filter(
     (r) =>
-      value === "All links" ||
-      (value === "Needs review" ? r.status !== "Found" : r.status === value),
+      (value === "All links" ||
+      (value === "Needs review" ? r.status !== "Found" : r.status === value)) &&
+      (!query || [r.label, r.expected, r.actual].some(
+        (field) => field?.toLowerCase().includes(query),
+      )),
   );
   const total = report.rows.length;
   $("visible-count").textContent =
     `Showing ${rows.length} of ${total} ${total === 1 ? "link" : "links"}`;
   $("results").innerHTML = rows.length
     ? table(rows)
+    : query ? "<p>No matching links. Clear the search or change the filter.</p>"
     : "<p>No links in this category.</p>";
 }
 $("filter").onchange = render;
+$("search").oninput = render;
 $("demo").onclick = () => {
   invalidate();
   const portfolio = { label: "Portfolio", url: "https://example.org/work" },

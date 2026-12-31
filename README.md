@@ -1,6 +1,8 @@
 # LinkProof
 
-**[Try a one-minute task](https://ontaraai1207.github.io/linkproof/)** · [Share feedback](https://github.com/ontaraai1207/linkproof/issues/new?template=feedback.yml) · [First contribution](https://github.com/ontaraai1207/linkproof/issues/3)
+**[Try a one-minute task](https://ontaraai1207.github.io/linkproof/)** · [Share feedback](https://github.com/ontaraai1207/linkproof/issues/new?template=feedback.yml) · [Contribute](https://github.com/ontaraai1207/linkproof/blob/main/CONTRIBUTING.md)
+
+Try **Needs review**, then search for `/old` to see the changed destination. Search is case-insensitive and includes both versions of a URL. The count updates as you type. Exports always include every row.
 
 Choose Try an example, then filter by Needs review. Can you tell which link vanished and which destination changed?
 
@@ -46,7 +48,7 @@ The app never visits the URLs, tests server responses or edits your files. Repor
 Install the command in a project with Node 22.14+ and npm. This downloads the versioned package directly from GitHub Releases.
 
 ~~~sh
-npm install --save-dev https://github.com/ontaraai1207/linkproof/releases/download/v1.0.1/linkproof-1.0.1.tgz
+npm install --save-dev https://github.com/ontaraai1207/linkproof/releases/download/v1.0.2/linkproof-1.0.2.tgz
 npx --no-install linkproof --help
 ~~~
 

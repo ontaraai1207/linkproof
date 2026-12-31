@@ -1,6 +1,6 @@
 {
   "name": "linkproof",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Offline DOCX and PDF hyperlink comparison",
   "scripts": {
     "build": "node build.js",

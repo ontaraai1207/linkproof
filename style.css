@@ -351,7 +351,15 @@ dialog p {
   font: 30px Georgia;
   margin: 0;
 }
-select {
+#search {
+  flex: 1 1 13rem;
+  min-width: 0;
+  padding: 10px;
+  font: inherit;
+  color: inherit;
+  border-radius: 10px;
+}
+#search, select {
   border: 1px solid var(--edge);
   background: var(--card);
 }

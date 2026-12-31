@@ -17,10 +17,10 @@ jobs:
       - name: Smoke test the installable CLI
         run: |
           npm pack
-          npm install --prefix "$RUNNER_TEMP/installed" --ignore-scripts "./linkproof-1.0.1.tgz"
+          npm install --prefix "$RUNNER_TEMP/installed" --ignore-scripts "./linkproof-1.0.2.tgz"
           "$RUNNER_TEMP/installed/node_modules/.bin/linkproof" --help
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish LinkProof v1.0.1'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish LinkProof v1.0.2'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -38,5 +38,7 @@ jobs:
         run: |
           cp dist/index.html LinkProof.html
           npm pack --ignore-scripts
-          sha256sum linkproof-1.0.1.tgz > SHA256SUMS
-          gh release create v1.0.1 linkproof-1.0.1.tgz SHA256SUMS LinkProof.html --target "$GITHUB_SHA" --title "LinkProof v1.0.1" --notes-file RELEASE.md
+          sha256sum linkproof-1.0.2.tgz LinkProof.html > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create v1.0.2 linkproof-1.0.2.tgz SHA256SUMS LinkProof.html --target "$GITHUB_SHA" --title "LinkProof v1.0.2" --notes-file RELEASE.md
