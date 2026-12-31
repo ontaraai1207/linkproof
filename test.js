@@ -102,6 +102,14 @@ test(
       assert.ok(w.document.documentElement.classList.contains("dark"));
       $("demo").click();
       assert.equal(w.document.querySelectorAll("tbody tr").length, 5);
+      assert.equal($("visible-count").getAttribute("role"), "status");
+      assert.equal($("visible-count").textContent, "Showing 5 of 5 links");
+      const summary = $("summary").textContent;
+      $("filter").value = "Needs review";
+      $("filter").dispatchEvent(new w.Event("change"));
+      assert.equal(w.document.querySelectorAll("tbody tr").length, 3);
+      assert.equal($("visible-count").textContent, "Showing 3 of 5 links");
+      assert.equal($("summary").textContent, summary);
       $("filter").value = "Missing";
       $("filter").dispatchEvent(new w.Event("change"));
       assert.equal(w.document.querySelectorAll("tbody tr").length, 1);
@@ -134,6 +142,11 @@ test(
       $("urls").value = root + "/Portfolio";
       await $("run").onclick();
       assert.equal(w.document.querySelectorAll(".Found").length, 1);
+      const total = w.document.querySelectorAll("tbody tr").length;
+      $("filter").value = "Missing";
+      $("filter").dispatchEvent(new w.Event("change"));
+      assert.equal(w.document.querySelectorAll("tbody tr").length, 0);
+      assert.equal($("visible-count").textContent, `Showing 0 of ${total} links`);
       $("back").click();
       $("urls").value = "invalid";
       await $("run").onclick();
