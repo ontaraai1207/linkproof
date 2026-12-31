@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node build.js",
     "test": "npm run build && node --test test.js",
-    "check": "node cli.js"
+    "check": "node cli.js",
+    "browser": "playwright test"
   },
   "author": "Monika",
   "license": "MIT",
@@ -16,8 +17,9 @@
     "pdfjs-dist": "^4.10.38"
   },
   "devDependencies": {
-    "jsdom": "^31.3.0",
+    "@playwright/test": "1.66.1",
     "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
     "pdf-lib": "^1.17.1"
   },
   "private": true,

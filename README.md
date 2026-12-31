@@ -1,5 +1,9 @@
 # LinkProof
 
+[Open LinkProof](https://ontaraai1207.github.io/linkproof/) · [Benchmarks](BENCHMARKS.md) · [Releases](https://github.com/ontaraai1207/linkproof/releases)
+
+![Desktop preview](docs/preview.jpg)
+
 **Did your links survive the PDF export?** Check a Word document or a list of URLs against the clickable destinations embedded in a PDF. Works offline, including when you open the app directly from disk.
 
 [Download the standalone app](https://github.com/ontaraai1207/linkproof/raw/refs/heads/main/dist/index.html) · [Report a problem](https://github.com/ontaraai1207/linkproof/issues)

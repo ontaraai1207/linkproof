@@ -114,16 +114,30 @@ export async function word(bytes) {
       )?.value;
       if (id) add(targets.get(id), "Image");
     }
-    for (const node of [
-      ...elements(doc, "instrText"),
-      ...elements(doc, "fldSimple"),
-    ]) {
-      const field = node.getAttribute("w:instr") || node.textContent;
-      if (!/\bHYPERLINK\b/i.test(field)) continue;
-      const url = field.match(/\bHYPERLINK\s+(?:"([^"]+)"|([^\s"]+))/i);
-      if (url) add(url[1] || url[2], "Word field");
-      else warnings.add("A split Word field could not be read.");
+    // Word can split a field instruction across multiple formatting runs.
+    const stack=[]
+    function readField(field){
+      if(!/^\s*HYPERLINK\b/i.test(field))return
+      const match=field.match(/^\s*HYPERLINK\s+(?:"([^"]+)"|([^\s"]+))/i)
+      if(match && !match[2]?.startsWith("\\")) add(match[1]||match[2],"Word field")
+      else warnings.add("Check a complex Word field manually.")
     }
+    for(const node of elements(doc,"*")){
+      const attr=k=>Array.from(node.attributes).find(a=>a.localName===k)?.value
+      if(node.localName==="fldSimple")readField(attr("instr")||"")
+      if(node.localName==="fldChar"){
+        const kind=attr("fldCharType")
+        if(kind==="begin")stack.push("")
+        if(kind==="separate"&&stack.length){readField(stack.at(-1));stack[stack.length-1]=""}
+        if(kind==="end"&&stack.length)readField(stack.pop())
+      }
+      if(node.localName==="instrText"){
+        if(stack.length)stack[stack.length-1]+=node.textContent
+        else readField(node.textContent)
+      }
+    }
+    if(stack.length)warnings.add("A Word field was incomplete.")
+
   }
   return { links, warnings: [...warnings] };
 }
@@ -266,7 +280,7 @@ export function compare(source, output, manual = false) {
 export async function inspect(source, output) {
   const manual = typeof source === "string";
   if (
-    (manual ? source.length : source.byteLength) > 32 * 1024 * 1024 ||
+    (manual ? new TextEncoder().encode(source).length : source.byteLength) > 32 * 1024 * 1024 ||
     output.byteLength > 32 * 1024 * 1024
   )
     throw Error("Use files up to 32 MiB each.");
