@@ -1,0 +1,25 @@
+name: Report a reproducible problem
+description: Describe a small example others can test
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Public report. Use made-up examples. Never attach private documents, secrets or unredacted logs.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Mention the editor, export method and a fictional destination.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what actually happened?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Project version, OS and browser or Node version

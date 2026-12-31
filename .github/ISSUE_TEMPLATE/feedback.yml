@@ -1,0 +1,38 @@
+name: Share feedback
+description: Which result would you double-check before sharing your PDF?
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying LinkProof. This is public. Please use fictional examples and omit private URLs, documents, credentials, filenames and logs.
+        [Open the sample](https://ontaraai1207.github.io/linkproof/)
+  - type: dropdown
+    id: tried
+    attributes:
+      label: What did you try?
+      options:
+        - Interactive example
+        - My own files
+        - Command line
+        - Installation
+        - Something else
+  - type: textarea
+    id: experience
+    attributes:
+      label: What helped or got in the way?
+      description: Which result would you double-check before sharing your PDF? A sentence is enough.
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you find this project? (optional)
+      options:
+        - GitHub
+        - A colleague or friend
+        - Search
+        - Hacker News
+        - DEV Community
+        - Reddit
+        - A different community

@@ -1,6 +1,6 @@
 {
   "name": "linkproof",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline DOCX and PDF hyperlink comparison",
   "scripts": {
     "build": "node build.js",
@@ -25,5 +25,21 @@
   "private": true,
   "engines": {
     "node": ">=22.14"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ontaraai1207/linkproof.git"
+  },
+  "homepage": "https://ontaraai1207.github.io/linkproof/",
+  "bugs": {
+    "url": "https://github.com/ontaraai1207/linkproof/issues"
+  },
+  "files": [
+    "cli.js",
+    "report.js",
+    "core.js"
+  ],
+  "bin": {
+    "linkproof": "./cli.js"
   }
 }

@@ -34,12 +34,18 @@ function mode(list) {
   manual = list;
   $("wordzone").hidden = list;
   $("urls").hidden = !list;
+  $("clear-list").hidden = !list;
   $("doc").setAttribute("aria-pressed", !list);
   $("list").setAttribute("aria-pressed", list);
 }
 $("doc").onclick = () => mode(false);
 $("list").onclick = () => mode(true);
 $("urls").oninput = invalidate;
+$("clear-list").onclick = () => {
+  invalidate();
+  $("urls").value = "";
+  $("urls").focus();
+};
 const clear = [];
 for (const [key, ext] of [
   ["wordzone", "docx"],

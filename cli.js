@@ -3,12 +3,13 @@ import { readFile, stat } from "node:fs/promises";
 import { html } from "./report.js";
 async function run() {
   const [a, b, format = "--json", ...rest] = process.argv.slice(2);
+  if (a==="--help" || a==="-h") { console.log("Usage: linkproof source.docx|urls.txt export.pdf [--json|--html]"); return; }
   if (
     !a ||
     !b ||
     !["--html", "--json"].includes(format) ||
     rest.length ||
-    !/.(docx|txt)$/i.test(a) ||
+    !/\.(docx|txt)$/i.test(a) ||
     !b.toLowerCase().endsWith(".pdf")
   )
     throw Error(

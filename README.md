@@ -1,5 +1,9 @@
 # LinkProof
 
+**[Try a one-minute task](https://ontaraai1207.github.io/linkproof/)** · [Share feedback](https://github.com/ontaraai1207/linkproof/issues/new?template=feedback.yml) · [First contribution](https://github.com/ontaraai1207/linkproof/issues/3)
+
+Choose Try an example, then filter by Needs review. Can you tell which link vanished and which destination changed?
+
 [Open LinkProof](https://ontaraai1207.github.io/linkproof/) · [Benchmarks](BENCHMARKS.md) · [Releases](https://github.com/ontaraai1207/linkproof/releases)
 
 ![Desktop preview](docs/preview.jpg)
@@ -36,6 +40,17 @@ The app never visits the URLs, tests server responses or edits your files. Repor
 - Supports HTTP, HTTPS, mailto and tel. Internal bookmarks, plain text, complex fields, unusual encodings, encrypted files and interactive forms are outside the main scope.
 - A wrapped link can create several annotations. A recurring Word header may appear on many PDF pages. Labels are approximate, especially with rotated or overlapping text. Manually check important links in the destination viewer.
 - Maximum 32 MiB per file, 500 PDF pages and 16 MiB of selected Word XML. Use trusted documents. Large files can pause the interface during parsing.
+
+## Install the CLI from GitHub
+
+Install the command in a project with Node 22.14+ and npm. This downloads the versioned package directly from GitHub Releases.
+
+~~~sh
+npm install --save-dev https://github.com/ontaraai1207/linkproof/releases/download/v1.0.1/linkproof-1.0.1.tgz
+npx --no-install linkproof --help
+~~~
+
+[Contributor guide](CONTRIBUTING.md) · [Report a bug](https://github.com/ontaraai1207/linkproof/issues/new?template=bug.yml)
 
 ## Build and test
 

@@ -35,3 +35,6 @@ const page = read("template.html", "utf8")
   );
 mkdirSync("dist", { recursive: true });
 writeFileSync("dist/index.html", page);
+
+mkdirSync("docs",{recursive:true});
+writeFileSync("docs/index.html",page);
