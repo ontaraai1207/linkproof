@@ -45,6 +45,11 @@ test('keyboard filters and URL search leave exports intact on mobile',async({pag
  await search.fill('Portfolio')
  await expect(count).toHaveText('Showing 0 of 5 links')
  await expect(page.locator('#results')).toContainText('No matching links')
+ const exportNote='JSON and HTML downloads include all links, regardless of filters or search.'
+ await expect(page.getByText(exportNote,{exact:true})).toBeVisible()
+ for(const id of ['json','html']){
+   await expect(page.locator('#'+id)).toHaveAccessibleDescription(exportNote)
+ }
  const download=page.waitForEvent('download')
  await page.click('#json')
  expect(JSON.parse(await readFile(await (await download).path(),'utf8')).rows).toHaveLength(5)
