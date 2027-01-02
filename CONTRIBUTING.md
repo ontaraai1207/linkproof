@@ -6,7 +6,7 @@
 
 ## Your first pull request
 
-1. Read [the changed-link search test task](https://github.com/ontaraai1207/linkproof/issues/6) or browse [open starter issues](https://github.com/ontaraai1207/linkproof/issues?q=is%3Aopen+label%3A%22good+first+issue%22). Check the comments before starting.
+1. [Share an export result](https://github.com/ontaraai1207/linkproof/issues/4) or start with a reproducible difference between the PDF and the report. A tiny fictional example with your editor, export method and expected link count is enough. [Check existing issues](https://github.com/ontaraai1207/linkproof/issues) before coding.
 2. Fork the repository and create a branch. Use Node 24 and run `npm ci` followed by `npm test`.
 3. Make one focused change and add a regression test. Keep processing local. Run `npm run build`, then copy `dist/index.html` to `docs/index.html`.
 4. For UI changes, run `npx playwright install chromium` and `npm run browser`. Check keyboard navigation and narrow screens. Review screenshot changes before committing.
